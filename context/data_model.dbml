@@ -79,9 +79,10 @@ Table language {
 }
 
 Table location {
+    id integer [primary key]
     latitude float
     longitude float
-    accuracy float [note: 'confidence in percent, range 0.0 to 1.0']
+    accuracy integer [note: 'accuracy in meters']
 
     Note: 'A position in the world'
 }
@@ -120,7 +121,7 @@ Enum media_type {
 Table photo {
     id integer [primary key]
     capture_date timestamp [default: `now()`]
-    capture_location location
+    capture_location_id integer [ref: - location.id]
     image integer [ref: - media_asset.id]
 
     Note: 'A picture taken during playing the game'
@@ -130,7 +131,7 @@ Table finding {
     id integer [primary key]
     find_date timestamp [default: `now()`]
     spot_target integer [ref: - spot_target.id]
-    find_location location
+    find_location_id integer [ref: - location.id]
     points integer [note: 'stores the amount of awarded points']
     photos integer [ref: > media_asset.id]
     run run [note: 'Which Run this Finding belongs to']
@@ -142,8 +143,8 @@ Table run {
     id integer [primary key]
     start_date timestamp [default: `now()`]
     end_date timestamp [null]
-    start_location location
-    EndLocation location
+    start_location_id integer [ref: - location.id]
+    end_location_id integer [ref: - location.id]
     photos integer [ref: > media_asset.id]
     findings integer [ref: > finding.id]
 
